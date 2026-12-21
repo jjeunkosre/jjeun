@@ -123,7 +123,7 @@
   <div class="panel">
     <h3>기본 정보</h3>
     <div class="row"><label>업체명</label><input id="company" placeholder="예: 에이치디현대엠엔에스㈜"></div>
-    <div class="row"><label>심사일</label><input type="date" id="dStart"><span class="tilde">~</span><input type="date" id="dEnd"></div>
+    <div class="row"><label>심사일</label><input type="date" id="dStart" title="날짜를 복사해서 붙여넣기(Ctrl+V)해도 돼요"><span class="tilde">~</span><input type="date" id="dEnd"></div>
     <div class="row"><label>담당자</label><input id="manager" placeholder="(선택) 비워두면 빈칸"></div>
     <div class="row"><label>미리보기</label><select id="kind"><option value="claim">청구용 — 거래명세서(청구)</option><option value="receipt">영수용 — 거래명세서</option></select></div>
 
@@ -296,6 +296,30 @@ $('dStart').addEventListener('change', e => {
   renderItems(); refresh();
 });
 $('dEnd').addEventListener('change', e => { state.dEnd = e.target.value; refresh(); });
+// 심사일 붙여넣기: "2026/11/17", "2026.11.17", "2026-11-17", "2026년 11월 17일", "2026/11/17 ~ 2026/11/18", "2026.11.17~18" 등
+function parseDates(t) {
+  t = String(t || '').trim();
+  const re = /(\d{4})\s*[.\/\-년]\s*(\d{1,2})\s*[.\/\-월]\s*(\d{1,2})\s*일?/g;
+  const p = n => String(n).padStart(2, '0');
+  const out = []; let m, last = null;
+  while ((m = re.exec(t))) { last = [m[1], p(m[2]), p(m[3])]; out.push(last.join('-')); }
+  if (out.length === 1) {
+    const rest = t.slice(re.lastIndex || t.length);
+    const tail = (t.split(/[~∼〜]|부터|-(?=\s*\d{1,2}\s*일?\s*$)/)[1] || '').trim();
+    let mm;
+    if ((mm = tail.match(/^(\d{1,2})\s*[.\/\-월]\s*(\d{1,2})\s*일?$/))) out.push(last[0] + '-' + p(mm[1]) + '-' + p(mm[2]));
+    else if ((mm = tail.match(/^(\d{1,2})\s*일?$/))) out.push(last[0] + '-' + last[1] + '-' + p(mm[1]));
+  }
+  return out.filter(d => !isNaN(new Date(d)));
+}
+['dStart', 'dEnd'].forEach(id => $(id).addEventListener('paste', e => {
+  const ds = parseDates((e.clipboardData || window.clipboardData).getData('text'));
+  if (!ds.length) return;
+  e.preventDefault();
+  if (id === 'dEnd' && ds.length === 1) { $('dEnd').value = ds[0]; $('dEnd').dispatchEvent(new Event('change')); return; }
+  $('dStart').value = ds[0]; $('dStart').dispatchEvent(new Event('change'));
+  $('dEnd').value = ds[1] && ds[1] !== ds[0] ? ds[1] : ''; $('dEnd').dispatchEvent(new Event('change'));
+}));
 $('kind').addEventListener('change', e => { state.kind = e.target.value; refresh(); });
 $('items').addEventListener('change', e => { const i = e.target.dataset.pre; if (i == null) return; state.items[Number(i)].pre = e.target.checked; refresh(); });
 $('items').addEventListener('input', e => {
