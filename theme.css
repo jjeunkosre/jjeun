@@ -1,0 +1,69 @@
+/* JIEUN Workspace 공통 화면 톤 (문서 미리보기 영역은 건드리지 않음) */
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css");
+@media screen {
+  :root{--bg:#fff;--card:#fff;--primary:#111111;--accent:#111111;--border:#e5e5e5;--text:#111111;--muted:#999999}
+  html,body{background:#fff !important}
+  body,.toolbar,.panel,.tabs,.listview,.pv-bar,header,.card,.main-tabs,.modal-body,button,input,select,textarea{font-family:"Pretendard",-apple-system,"Malgun Gothic",sans-serif}
+  body{color:#111111;-webkit-font-smoothing:antialiased}
+
+  /* 상단 바 */
+  .toolbar{background:rgba(255,255,255,.92) !important;backdrop-filter:saturate(180%) blur(12px);color:#111111 !important;border-bottom:1px solid #eeeeee;box-shadow:none !important}
+  .toolbar .title,.toolbar div[style*="font-weight:700"]{color:#111111;font-weight:700;letter-spacing:-.02em}
+  .toolbar .hint{color:#999999 !important}
+  .toolbar button{height:36px;padding:0 14px !important;background:#111111 !important;color:#fff !important;border:0 !important;border-radius:8px !important;font-weight:600;box-shadow:none;transition:background .15s}
+  .toolbar button:hover{background:#333333 !important}
+  .toolbar button.secondary,.toolbar button.green,#homeBtn{background:#fff !important;color:#333 !important;box-shadow:inset 0 0 0 1px #e5e5e5 !important}
+  .toolbar button.secondary:hover,.toolbar button.green:hover,#homeBtn:hover{background:#f7f7f7 !important}
+
+  /* 탭: 밑줄형 */
+  .tabs,.main-tabs{border-bottom:1px solid #eeeeee !important}
+  .tab,.main-tab{color:#999999 !important;font-weight:600}
+  .tab.on,.main-tab.active{color:#111111 !important;border-bottom-color:#111111 !important}
+  .main-tab:hover,.tab:hover{color:#333333 !important}
+
+  /* 패널·카드 */
+  .panel,.card{border:1px solid #eeeeee !important;box-shadow:none !important;border-radius:12px !important}
+  .panel h3,.card-title,.card h2{color:#111111 !important;font-weight:700;letter-spacing:-.02em}
+  .card-title,.card h2{border-bottom-color:#eeeeee !important}
+  .panel label{color:#333333}
+
+  /* 입력칸 */
+  .panel input,.panel select,.panel textarea,
+  :is(input[type=text],input[type=number],input[type=date],input[type=email],input[type=tel],select,textarea):not(.page *){border:1px solid #e5e5e5 !important;border-radius:10px !important;color:#111111;transition:border-color .15s,box-shadow .15s}
+  .panel input:focus,.panel select:focus,.panel textarea:focus,
+  :is(input[type=text],input[type=number],input[type=date],select,textarea):not(.page *):focus{border-color:#111111 !important;box-shadow:0 0 0 3px #ededed !important;outline:none}
+  ::placeholder{color:#bbbbbb !important}
+
+  .item{background:#fafafa !important;border-color:#eeeeee !important;border-radius:10px !important}
+  .sum{background:#ededed !important;color:#333333 !important;border-radius:12px !important}
+
+  /* 목록 */
+  .listview .list{box-shadow:none !important;border:1px solid #eeeeee !important;border-radius:10px !important}
+  .list div.on{background:#ededed !important}
+  .list .t .ds{color:#111111 !important}
+  .pv-bar button{background:#111111 !important;border:0 !important;border-radius:8px !important;font-weight:600}
+  .pv-bar button.sec,.pv-bar button.green{background:#fff !important;color:#333 !important;box-shadow:inset 0 0 0 1px #e5e5e5}
+  .page{box-shadow:0 4px 24px rgba(0,0,0,.08) !important}
+
+  /* 감면요청서·영업자 확인서 */
+  header h1{color:#111111 !important;font-weight:800;letter-spacing:-.03em}
+  .btn-primary{background:#111111 !important;border:0 !important;border-radius:8px !important;font-weight:600}
+  .btn-primary:hover{background:#333333 !important}
+  .btn-secondary,.btn-outline{color:#333 !important;border:1px solid #e5e5e5 !important;background:#fff !important;border-radius:8px !important;font-weight:600}
+  .btn-secondary:hover,.btn-outline:hover{background:#f7f7f7 !important}
+  .date-mode-btn{border-radius:10px !important}
+  .date-mode-btn.active,.month-tab.active{background:#111111 !important;border-color:#111111 !important;color:#fff !important}
+  .month-tab{border-radius:999px !important}
+  .month-tab:hover{border-color:#111111 !important;color:#111111 !important}
+  thead tr{background:#fafafa !important;color:#777777 !important}
+  thead th{font-weight:600}
+  tbody tr:hover{background:#fafafa}
+  .table-wrap,.preview-wrap{border-color:#eeeeee !important;border-radius:10px !important}
+  .modal-header,.edit-modal-header{background:#fff !important;color:#111111 !important;border-bottom:1px solid #eeeeee !important}
+  .modal-close,.modal-header .modal-close,.edit-modal-header button{color:#999999 !important}
+  .modal-body{background:#fff !important}
+  .save-toast{background:#111111 !important;border-radius:12px !important}
+  .dropzone{border-radius:10px !important}
+  .dropzone:hover,.dropzone.dragover{border-color:#111111 !important;background:#f7f7f7 !important}
+  input[type=checkbox],input[type=radio]{accent-color:#111111}
+}

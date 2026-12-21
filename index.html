@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="ws.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOSRE 업무도구</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard",-apple-system,"Malgun Gothic",sans-serif;background:#fff;color:#111;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:0 auto;padding:64px 28px 48px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+h1{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.sub{margin-top:12px;font-size:15px;color:#86868b}
+.dt{color:#86868b;font-size:15px;white-space:nowrap}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}
+.t{background:#f5f5f7;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:background .15s}
+.t:hover{background:#ececef}
+.t:focus-visible{outline:2px solid #111;outline-offset:2px}
+.k{font-size:13px;color:#86868b;font-weight:500;display:flex;justify-content:space-between}
+.k i{font-style:normal;transition:transform .15s}
+.t:hover .k i{transform:translate(2px,-2px)}
+.t b{display:block;font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.t small{display:block;font-size:14px;color:#6e6e73;margin-top:8px;line-height:1.5}
+.big{grid-column:span 2;grid-row:span 2}.big b{font-size:38px}
+.wide{grid-column:span 2}
+.dark{background:#111;color:#fff}.dark:hover{background:#2a2a2a}.dark .k,.dark small{color:#a1a1a6}
+footer{margin-top:28px;font-size:13px;color:#a1a1a6}
+@media (max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.big{grid-row:span 1}.big b{font-size:28px}.hd{flex-direction:column;align-items:flex-start} h1{font-size:34px}.w{padding:40px 18px}}
+@media (max-width:480px){.bento{grid-template-columns:1fr}.big,.wide{grid-column:span 1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ffffff">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+</head>
+<body>
+<div class="w">
+ <div class="hd">
+  <div><h1>KOSRE 업무도구</h1><p class="sub">인증지원실 공유용</p></div>
+  <span class="dt" id="dateDisplay"></span>
+ </div>
+ <nav class="bento">
+  <a class="t big" href="gamyeon.html"><span class="k">요청 관리<i>↗</i></span><span><b>감면요청서<br>관리</b><small>감면요청서를 만들고 회신 현황을 관리해요</small></span></a>
+  <a class="t wide" href="ims.html"><span class="k">신청서 작성<i>↗</i></span><span><b>통합경영시스템 심사신청서</b><small>조직명, 체크리스트, 서명을 넣어 PDF로 받아요</small></span></a>
+  <a class="t wide dark" href="invoice.html"><span class="k">문서 생성<i>↗</i></span><span><b>거래명세서 작성</b><small>청구·영수 명세서를 엑셀·PDF로 만들어요</small></span></a>
+ </nav>
+ <footer>© 장지은</footer>
+</div>
+<script>
+const d=new Date(),days='일월화수목금토';
+document.getElementById('dateDisplay').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
+</script>
+</body>
+</html>
